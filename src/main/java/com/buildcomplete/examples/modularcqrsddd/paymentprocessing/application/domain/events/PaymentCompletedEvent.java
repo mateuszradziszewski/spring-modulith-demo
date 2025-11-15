@@ -2,7 +2,7 @@ package com.buildcomplete.examples.modularcqrsddd.paymentprocessing.application.
 
 import com.buildcomplete.examples.modularcqrsddd.core.application.domainframework.DomainEvent;
 import com.buildcomplete.examples.modularcqrsddd.core.application.domainsharedkernel.OrderId;
-import com.buildcomplete.examples.modularcqrsddd.paymentprocessing.application.domain.PaymentId;
+import com.buildcomplete.examples.modularcqrsddd.core.application.domainsharedkernel.PaymentId;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.UUID;

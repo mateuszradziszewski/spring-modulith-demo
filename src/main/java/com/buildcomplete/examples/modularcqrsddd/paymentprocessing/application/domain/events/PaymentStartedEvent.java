@@ -4,7 +4,7 @@ import com.buildcomplete.examples.modularcqrsddd.core.application.domainframewor
 import java.util.UUID;
 
 import com.buildcomplete.examples.modularcqrsddd.paymentprocessing.application.domain.Payment;
-import com.buildcomplete.examples.modularcqrsddd.paymentprocessing.application.domain.PaymentId;
+import com.buildcomplete.examples.modularcqrsddd.core.application.domainsharedkernel.PaymentId;
 import lombok.Value;
 import org.springframework.data.annotation.PersistenceCreator;
 

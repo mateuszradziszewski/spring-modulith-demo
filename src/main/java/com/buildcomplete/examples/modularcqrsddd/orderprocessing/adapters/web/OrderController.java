@@ -1,4 +1,4 @@
-package com.buildcomplete.examples.modularcqrsddd.orderprocessingrestapi;
+package com.buildcomplete.examples.modularcqrsddd.orderprocessing.adapters.web;
 
 import com.buildcomplete.examples.modularcqrsddd.orderprocessing.ports.service.OrderManagerPort;
 import com.buildcomplete.examples.modularcqrsddd.orderprocessing.ports.service.OrderSubmissionDto;

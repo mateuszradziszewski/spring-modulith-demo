@@ -8,7 +8,7 @@ import com.buildcomplete.examples.modularcqrsddd.orderprocessing.ports.repositor
 import com.buildcomplete.examples.modularcqrsddd.orderprocessing.ports.repository.OrderDtoRepositoryPort;
 import com.buildcomplete.examples.modularcqrsddd.orderprocessing.ports.service.OrderManagerPort;
 import com.buildcomplete.examples.modularcqrsddd.orderprocessing.ports.service.OrderSubmissionDto;
-import com.buildcomplete.examples.modularcqrsddd.paymentprocessing.application.domain.PaymentId;
+import com.buildcomplete.examples.modularcqrsddd.core.application.domainsharedkernel.PaymentId;
 import com.buildcomplete.examples.modularcqrsddd.paymentprocessing.application.domain.events.PaymentCompletedEvent;
 import io.awspring.cloud.sns.core.SnsNotification;
 import io.awspring.cloud.sns.core.SnsTemplate;
@@ -35,7 +35,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-@ApplicationModuleTest
+@ApplicationModuleTest(extraIncludes = "core")
 @ActiveProfiles("tests")
 @EnableAutoConfiguration(exclude = {
     DataSourceAutoConfiguration.class,

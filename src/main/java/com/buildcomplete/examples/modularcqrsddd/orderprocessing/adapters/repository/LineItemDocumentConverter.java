@@ -1,4 +1,4 @@
-package com.buildcomplete.examples.modularcqrsddd.orderprocessingmongodb;
+package com.buildcomplete.examples.modularcqrsddd.orderprocessing.adapters.repository;
 
 import com.buildcomplete.examples.modularcqrsddd.orderprocessing.ports.repository.LineItemDto;
 import org.springframework.stereotype.Component;

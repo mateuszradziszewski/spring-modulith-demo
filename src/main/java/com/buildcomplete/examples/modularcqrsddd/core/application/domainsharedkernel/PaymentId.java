@@ -1,4 +1,4 @@
-package com.buildcomplete.examples.modularcqrsddd.paymentprocessing.application.domain;
+package com.buildcomplete.examples.modularcqrsddd.core.application.domainsharedkernel;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;

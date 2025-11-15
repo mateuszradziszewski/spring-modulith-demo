@@ -3,6 +3,7 @@ package com.buildcomplete.examples.modularcqrsddd.paymentprocessing.application.
 import com.buildcomplete.examples.modularcqrsddd.core.application.domainframework.DomainAggregateChange;
 import com.buildcomplete.examples.modularcqrsddd.core.application.domainframework.DomainAggregateRoot;
 import com.buildcomplete.examples.modularcqrsddd.core.application.domainsharedkernel.OrderId;
+import com.buildcomplete.examples.modularcqrsddd.core.application.domainsharedkernel.PaymentId;
 import com.buildcomplete.examples.modularcqrsddd.paymentprocessing.application.domain.events.PaymentCompletedEvent;
 import lombok.Builder;
 import lombok.Value;

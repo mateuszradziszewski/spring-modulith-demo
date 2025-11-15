@@ -1,7 +1,6 @@
 @ApplicationModule(
     displayName = "Order Processing",
     allowedDependencies = {
-        "orderprocessing::repository", // this is workaround for bug https://github.com/spring-projects/spring-modulith/issues/660
         "paymentprocessing::events",
         "core::domainsharedkernel",
         "core::domainframework"

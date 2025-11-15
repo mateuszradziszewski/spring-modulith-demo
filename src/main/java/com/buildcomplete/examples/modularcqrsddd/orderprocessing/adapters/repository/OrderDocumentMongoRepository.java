@@ -1,4 +1,4 @@
-package com.buildcomplete.examples.modularcqrsddd.orderprocessingmongodb;
+package com.buildcomplete.examples.modularcqrsddd.orderprocessing.adapters.repository;
 
 import org.springframework.data.mongodb.repository.MongoRepository;
 
