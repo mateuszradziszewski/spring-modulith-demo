@@ -6,5 +6,5 @@ public interface PaymentManagerPort {
 
   UUID startPayment(UUID orderId);
 
-  void completePayment(String brokerPaymentId);
+  void completePayment(UUID paymentId);
 }

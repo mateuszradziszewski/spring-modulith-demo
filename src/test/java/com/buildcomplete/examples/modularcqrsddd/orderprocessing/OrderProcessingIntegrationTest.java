@@ -1,23 +1,17 @@
 package com.buildcomplete.examples.modularcqrsddd.orderprocessing;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
-
 import com.buildcomplete.examples.modularcqrsddd.AbstractIntegrationTest;
-import com.buildcomplete.examples.modularcqrsddd.orderprocessing.ports.events.OrderPayedPortEvent;
-import com.buildcomplete.examples.modularcqrsddd.orderprocessing.ports.events.OrderSubmittedPortEvent;
+import com.buildcomplete.examples.modularcqrsddd.core.application.domainsharedkernel.OrderId;
+import com.buildcomplete.examples.modularcqrsddd.orderprocessing.application.domain.events.OrderPayedEvent;
+import com.buildcomplete.examples.modularcqrsddd.orderprocessing.application.domain.events.OrderSubmittedEvent;
 import com.buildcomplete.examples.modularcqrsddd.orderprocessing.ports.repository.OrderDto;
 import com.buildcomplete.examples.modularcqrsddd.orderprocessing.ports.repository.OrderDtoRepositoryPort;
 import com.buildcomplete.examples.modularcqrsddd.orderprocessing.ports.service.OrderManagerPort;
 import com.buildcomplete.examples.modularcqrsddd.orderprocessing.ports.service.OrderSubmissionDto;
-import com.buildcomplete.examples.modularcqrsddd.paymentprocessing.ports.events.PaymentCompletedPortEvent;
+import com.buildcomplete.examples.modularcqrsddd.paymentprocessing.application.domain.PaymentId;
+import com.buildcomplete.examples.modularcqrsddd.paymentprocessing.application.domain.events.PaymentCompletedEvent;
 import io.awspring.cloud.sns.core.SnsNotification;
 import io.awspring.cloud.sns.core.SnsTemplate;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -31,6 +25,15 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.modulith.test.ApplicationModuleTest;
 import org.springframework.modulith.test.Scenario;
 import org.springframework.test.context.ActiveProfiles;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @ApplicationModuleTest(extraIncludes = {"hexagoncore"})
 @ActiveProfiles("tests")
@@ -68,7 +71,7 @@ class OrderProcessingIntegrationTest extends AbstractIntegrationTest {
     ));
 
     scenario.stimulate(() -> orderManagerPort.submitOrder(orderSubmission))
-        .andWaitForEventOfType(OrderSubmittedPortEvent.class)
+        .andWaitForEventOfType(OrderSubmittedEvent.class)
         .toArriveAndVerify((publishedEvent, returnedOrderId) -> {
           assertThat(publishedEvent.getOrderId()).isEqualTo(returnedOrderId);
           assertThat(publishedEvent.getLineItems()).isNotNull().hasSize(2);
@@ -95,14 +98,14 @@ class OrderProcessingIntegrationTest extends AbstractIntegrationTest {
        THEN publishes order payed event
        AND persists order""")
   void handlesCompletedPayment(Scenario scenario) {
-    UUID orderId = UUID.randomUUID();
-    OrderDto order = OrderDto.builder().id(orderId).lineItems(List.of()).build();
-    when(orderRepository.findById(orderId)).thenReturn(Optional.of(order));
-    UUID paymentId = UUID.randomUUID();
-    PaymentCompletedPortEvent paymentCompletedEvent = new PaymentCompletedPortEvent(paymentId, orderId);
+    OrderId orderId = OrderId.randomOrderId();
+    OrderDto order = OrderDto.builder().id(orderId.getValue()).lineItems(List.of()).build();
+    when(orderRepository.findById(orderId.getValue())).thenReturn(Optional.of(order));
+    PaymentId paymentId = PaymentId.randomPaymentId();
+    PaymentCompletedEvent paymentCompletedEvent = new PaymentCompletedEvent(paymentId, orderId);
 
     scenario.publish(() -> paymentCompletedEvent)
-        .andWaitForEventOfType(OrderPayedPortEvent.class)
+        .andWaitForEventOfType(OrderPayedEvent.class)
         .toArriveAndVerify(publishedEvent -> {
           assertThat(publishedEvent.getOrderId()).isEqualTo(orderId);
 

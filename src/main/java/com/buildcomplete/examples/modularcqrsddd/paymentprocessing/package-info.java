@@ -1,9 +1,8 @@
 @ApplicationModule(
     displayName = "Payment Processing",
     allowedDependencies = {
-        "paymentprocessing::repository", // this is workaround for bug https://github.com/spring-projects/spring-modulith/issues/660
-        "hexagoncore::domainsharedkernel",
-        "hexagoncore::domainframework"
+        "core::domainsharedkernel",
+        "core::domainframework"
     }
 )
 package com.buildcomplete.examples.modularcqrsddd.paymentprocessing;

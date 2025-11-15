@@ -1,7 +1,8 @@
 package com.buildcomplete.examples.modularcqrsddd.paymentprocessing.application.domain;
 
-import com.buildcomplete.examples.modularcqrsddd.hexagoncore.application.domainframework.DomainAggregateChange;
-import com.buildcomplete.examples.modularcqrsddd.hexagoncore.application.domainsharedkernel.OrderId;
+import com.buildcomplete.examples.modularcqrsddd.core.application.domainframework.DomainAggregateChange;
+import com.buildcomplete.examples.modularcqrsddd.core.application.domainsharedkernel.OrderId;
+import com.buildcomplete.examples.modularcqrsddd.paymentprocessing.application.domain.events.PaymentStartedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 

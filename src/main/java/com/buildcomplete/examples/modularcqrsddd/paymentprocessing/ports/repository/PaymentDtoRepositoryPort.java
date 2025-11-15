@@ -5,6 +5,5 @@ import java.util.UUID;
 
 public interface PaymentDtoRepositoryPort {
     Optional<PaymentDto> findById(UUID id);
-    Optional<PaymentDto> findByBrokerPaymentId(String brokerPaymentId);
     void save(PaymentDto paymentDto);
 }

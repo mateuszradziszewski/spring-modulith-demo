@@ -1,7 +1,9 @@
 package com.buildcomplete.examples.modularcqrsddd.orderprocessing.application.domain;
 
-import com.buildcomplete.examples.modularcqrsddd.hexagoncore.application.domainframework.DomainAggregateChange;
+import com.buildcomplete.examples.modularcqrsddd.core.application.domainframework.DomainAggregateChange;
 import java.util.List;
+
+import com.buildcomplete.examples.modularcqrsddd.orderprocessing.application.domain.events.OrderSubmittedEvent;
 import org.springframework.stereotype.Component;
 
 @Component

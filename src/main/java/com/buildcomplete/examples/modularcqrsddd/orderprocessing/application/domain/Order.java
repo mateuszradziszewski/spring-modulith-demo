@@ -1,8 +1,9 @@
 package com.buildcomplete.examples.modularcqrsddd.orderprocessing.application.domain;
 
-import com.buildcomplete.examples.modularcqrsddd.hexagoncore.application.domainframework.DomainAggregateChange;
-import com.buildcomplete.examples.modularcqrsddd.hexagoncore.application.domainframework.DomainAggregateRoot;
-import com.buildcomplete.examples.modularcqrsddd.hexagoncore.application.domainsharedkernel.OrderId;
+import com.buildcomplete.examples.modularcqrsddd.core.application.domainframework.DomainAggregateChange;
+import com.buildcomplete.examples.modularcqrsddd.core.application.domainframework.DomainAggregateRoot;
+import com.buildcomplete.examples.modularcqrsddd.core.application.domainsharedkernel.OrderId;
+import com.buildcomplete.examples.modularcqrsddd.orderprocessing.application.domain.events.OrderPayedEvent;
 import lombok.Builder;
 import lombok.Value;
 

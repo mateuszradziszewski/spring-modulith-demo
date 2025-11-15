@@ -1,18 +1,19 @@
 package com.buildcomplete.examples.modularcqrsddd.paymentprocessing.application;
 
-import com.buildcomplete.examples.modularcqrsddd.hexagoncore.application.domainframework.DomainAggregateChange;
+import com.buildcomplete.examples.modularcqrsddd.core.application.domainframework.DomainAggregateChange;
+import com.buildcomplete.examples.modularcqrsddd.core.application.domainsharedkernel.OrderId;
 import com.buildcomplete.examples.modularcqrsddd.paymentprocessing.application.domain.Payment;
 import com.buildcomplete.examples.modularcqrsddd.paymentprocessing.application.domain.PaymentFactory;
 import com.buildcomplete.examples.modularcqrsddd.paymentprocessing.ports.repository.PaymentDto;
 import com.buildcomplete.examples.modularcqrsddd.paymentprocessing.ports.repository.PaymentDtoRepositoryPort;
-import com.buildcomplete.examples.modularcqrsddd.hexagoncore.application.domainsharedkernel.OrderId;
 import com.buildcomplete.examples.modularcqrsddd.paymentprocessing.ports.service.PaymentManagerPort;
-import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.UUID;
 
 @Slf4j
 @Service
@@ -33,15 +34,15 @@ class PaymentManagementApplicationService implements PaymentManagerPort {
     }
 
     @Override
-    public void completePayment(String brokerPaymentId) {
-        Payment payment = getPaymentByBrokerPaymentId(brokerPaymentId);
+    public void completePayment(UUID paymentId) {
+        Payment payment = getPaymentById(paymentId);
         DomainAggregateChange<Payment> aggregateChange = payment.complete();
         savePayment(aggregateChange.getChangedAggregate());
         aggregateChange.getDomainEvents().forEach(eventPublisher::publishEvent);
     }
 
-    private Payment getPaymentByBrokerPaymentId(String brokerPaymentId) {
-        PaymentDto paymentDto = paymentDtoRepositoryPort.findByBrokerPaymentId(brokerPaymentId).orElseThrow(() -> new IllegalStateException("Payment should exist"));
+    private Payment getPaymentById(UUID paymentId) {
+        PaymentDto paymentDto = paymentDtoRepositoryPort.findById(paymentId).orElseThrow(() -> new IllegalStateException("Payment should exist"));
         return paymentDtoConverter.convert(paymentDto);
     }
 
