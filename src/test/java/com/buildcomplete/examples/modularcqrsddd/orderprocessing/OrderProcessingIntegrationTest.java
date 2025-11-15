@@ -35,7 +35,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-@ApplicationModuleTest(extraIncludes = {"hexagoncore"})
+@ApplicationModuleTest
 @ActiveProfiles("tests")
 @EnableAutoConfiguration(exclude = {
     DataSourceAutoConfiguration.class,
@@ -73,11 +73,11 @@ class OrderProcessingIntegrationTest extends AbstractIntegrationTest {
     scenario.stimulate(() -> orderManagerPort.submitOrder(orderSubmission))
         .andWaitForEventOfType(OrderSubmittedEvent.class)
         .toArriveAndVerify((publishedEvent, returnedOrderId) -> {
-          assertThat(publishedEvent.getOrderId()).isEqualTo(returnedOrderId);
+          assertThat(publishedEvent.getOrderId().getValue()).isEqualTo(returnedOrderId);
           assertThat(publishedEvent.getLineItems()).isNotNull().hasSize(2);
-          assertThat(publishedEvent.getLineItems().get(0).getProductId()).isEqualTo(firstProductId);
+          assertThat(publishedEvent.getLineItems().get(0).getProductId().getValue()).isEqualTo(firstProductId);
           assertThat(publishedEvent.getLineItems().get(0).getQuantity()).isEqualTo(2);
-          assertThat(publishedEvent.getLineItems().get(1).getProductId()).isEqualTo(secondProductId);
+          assertThat(publishedEvent.getLineItems().get(1).getProductId().getValue()).isEqualTo(secondProductId);
           assertThat(publishedEvent.getLineItems().get(1).getQuantity()).isEqualTo(3);
 
           verify(orderRepository).save(orderArgumentCaptor.capture());
@@ -115,7 +115,7 @@ class OrderProcessingIntegrationTest extends AbstractIntegrationTest {
 
           verify(orderRepository).save(orderArgumentCaptor.capture());
           OrderDto capturedOrder = orderArgumentCaptor.getValue();
-          assertThat(capturedOrder.getId()).isEqualTo(orderId);
+          assertThat(capturedOrder.getId()).isEqualTo(orderId.getValue());
           assertThat(capturedOrder.isPaymentComplete()).isTrue();
         });
   }
