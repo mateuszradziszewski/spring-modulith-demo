@@ -11,11 +11,18 @@
 **3. Weryfikacja zależności między modułami**
 - Klasa ApplicationModules i funkcja verify()
 
-**4. Eksternalizacja eventów**
+**4. Wewnętrzna architektura modułów**
+- JMolecules
+
+**5. Komunikacja między modułami**
+- synchroniczna
+- asynchroniczna
+
+**6. Eksternalizacja eventów**
 - @Externalized
 
-**5. Testowanie modułów**
+**7. Testowanie modułów**
 - @ApplicationModuleTest
 
-**6. Dokumentowanie modułów**
+**8. Dokumentowanie modułów**
 - Documenter(applicationModules).writeDocumentation();
