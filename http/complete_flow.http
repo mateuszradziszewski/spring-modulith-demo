@@ -1,0 +1,30 @@
+### Submit order
+
+POST http://localhost:8080/order
+Content-Type: application/json
+
+{
+  "entries": [
+    {
+      "productId": "96a1a04d-dd63-4689-b952-df5c119277f0",
+      "quantity": 1
+    }
+  ]
+}
+
+> {%
+    client.global.set("orderId", response.body);
+%}
+
+### Start payment
+POST http://localhost:8080/payment
+Content-Type: application/json
+
+"{{orderId}}"
+
+> {%
+    client.global.set("paymentId", response.body);
+%}
+
+### Complete payment
+POST http://localhost:8080/payment/{{paymentId}}/complete

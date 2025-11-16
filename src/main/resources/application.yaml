@@ -14,5 +14,5 @@ notifications:
   target: ${TOPIC_NAME:modular-monolith-topic.fifo}
 
 mongodb:
-  connectionString: ${MONGO_CONNECTION_STRING:mongodb://localhost:27017,localhost:27018/?replicaSet=rs0}
+  connectionString: ${MONGO_CONNECTION_STRING:mongodb://spring-modulith-demo.mongodb.local:27017,spring-modulith-demo.mongodb.local:27018/?replicaSet=rs0}
   databaseName: ${MONGO_DATABASE_NAME:modular-monolith-database}

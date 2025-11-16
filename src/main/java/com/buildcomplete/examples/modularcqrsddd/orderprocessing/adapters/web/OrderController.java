@@ -5,6 +5,7 @@ import com.buildcomplete.examples.modularcqrsddd.orderprocessing.ports.service.O
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -15,7 +16,7 @@ class OrderController {
     private final OrderManagerPort orderManagerPort;
 
     @PostMapping
-    UUID submitOrder(OrderSubmissionDto orderSubmission) {
+    UUID submitOrder(@RequestBody OrderSubmissionDto orderSubmission) {
         return orderManagerPort.submitOrder(orderSubmission);
     }
 }

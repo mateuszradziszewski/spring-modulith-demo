@@ -1,14 +1,15 @@
 package com.buildcomplete.examples.modularcqrsddd.orderprocessing.ports.service;
 
+import lombok.Data;
+
 import java.util.List;
 import java.util.UUID;
-import lombok.Value;
 
-@Value
+@Data
 public class OrderSubmissionDto {
   private List<Entry> entries;
 
-  @Value
+  @Data
   public static class Entry {
     UUID productId;
     int quantity;

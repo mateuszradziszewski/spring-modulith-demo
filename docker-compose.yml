@@ -35,9 +35,9 @@ services:
     ports:
       - 27017:27017
     extra_hosts:
-      - "host.docker.internal:host-gateway"
+      - "spring-modulith-demo.mongodb.local:host-gateway"
     healthcheck:
-      test: echo "try { rs.status() } catch (err) { rs.initiate({_id:'rs0',members:[{_id:0,host:'host.docker.internal:27017',priority:1},{_id:1,host:'host.docker.internal:27018',priority:0.5}]}) }" | mongosh --port 27017 --quiet
+      test: echo "try { rs.status() } catch (err) { rs.initiate({_id:'rs0',members:[{_id:0,host:'spring-modulith-demo.mongodb.local:27017',priority:1},{_id:1,host:'spring-modulith-demo.mongodb.local:27018',priority:0.5}]}) }" | mongosh --port 27017 --quiet
       interval: 5s
       timeout: 30s
       start_period: 0s
@@ -52,27 +52,10 @@ services:
     ports:
       - 27018:27018
     extra_hosts:
-      - "host.docker.internal:host-gateway"
+      - "spring-modulith-demo.mongodb.local:host-gateway"
     volumes:
       - "mongo2_data:/data/db"
       - "mongo2_config:/data/configdb"
-
-  mariadb:
-    image: mariadb:10.5.8
-    restart: on-failure
-    volumes:
-      - ./scripts/mariadb:/docker-entrypoint-initdb.d
-    environment:
-      MYSQL_ROOT_PASSWORD: password
-    ports:
-      - 3306:3306
-
-  jsonserver:
-    image: clue/json-server
-    ports:
-      - 8081:80
-    volumes:
-      - ./scripts/jsonserver:/data
 
 volumes:
   mongo1_data:
