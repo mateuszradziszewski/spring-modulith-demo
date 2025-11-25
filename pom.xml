@@ -8,11 +8,11 @@
         <version>3.2.4</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>com.buildcomplete.examples</groupId>
-    <artifactId>modular-cqrs-ddd-spring-modulith</artifactId>
+    <groupId>com.spyrosoft</groupId>
+    <artifactId>spring-modulith-demo</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>modular-cqrs-ddd-spring-modulith</name>
-    <description>Example of modular monolith with CQRS, DDD and Spring Modulith.</description>
+    <name>spring-modulith-demo</name>
+    <description>Example usage of Spring Modulith.</description>
     <properties>
         <java.version>17</java.version>
         <spring-cloud-dependencies.version>2023.0.0</spring-cloud-dependencies.version>

@@ -1,0 +1,53 @@
+package com.spyrosoft.springmodulithdemo.paymentprocessing.application;
+
+import com.spyrosoft.springmodulithdemo.core.application.domainframework.DomainAggregateChange;
+import com.spyrosoft.springmodulithdemo.core.application.domainsharedkernel.OrderId;
+import com.spyrosoft.springmodulithdemo.paymentprocessing.application.domain.Payment;
+import com.spyrosoft.springmodulithdemo.paymentprocessing.application.domain.PaymentFactory;
+import com.spyrosoft.springmodulithdemo.paymentprocessing.ports.repository.PaymentDto;
+import com.spyrosoft.springmodulithdemo.paymentprocessing.ports.repository.PaymentDtoRepositoryPort;
+import com.spyrosoft.springmodulithdemo.paymentprocessing.ports.service.PaymentManagerPort;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.UUID;
+
+@Slf4j
+@Service
+@Transactional("transactionManager")
+@RequiredArgsConstructor
+class PaymentManagementApplicationService implements PaymentManagerPort {
+    private final PaymentDtoConverter paymentDtoConverter;
+    private final PaymentFactory paymentFactory;
+    private final PaymentDtoRepositoryPort paymentDtoRepositoryPort;
+    private final ApplicationEventPublisher eventPublisher;
+
+    @Override
+    public UUID startPayment(UUID orderId) {
+        DomainAggregateChange<Payment> aggregateChange = paymentFactory.startPayment(OrderId.of(orderId));
+        savePayment(aggregateChange.getChangedAggregate());
+        aggregateChange.getDomainEvents().forEach(eventPublisher::publishEvent);
+        return aggregateChange.getChangedAggregate().getId().getValue();
+    }
+
+    @Override
+    public void completePayment(UUID paymentId) {
+        Payment payment = getPaymentById(paymentId);
+        DomainAggregateChange<Payment> aggregateChange = payment.complete();
+        savePayment(aggregateChange.getChangedAggregate());
+        aggregateChange.getDomainEvents().forEach(eventPublisher::publishEvent);
+    }
+
+    private Payment getPaymentById(UUID paymentId) {
+        PaymentDto paymentDto = paymentDtoRepositoryPort.findById(paymentId).orElseThrow(() -> new IllegalStateException("Payment should exist"));
+        return paymentDtoConverter.convert(paymentDto);
+    }
+
+    private void savePayment(Payment payment) {
+        PaymentDto paymentDto = paymentDtoConverter.convert(payment);
+        paymentDtoRepositoryPort.save(paymentDto);
+    }
+}
