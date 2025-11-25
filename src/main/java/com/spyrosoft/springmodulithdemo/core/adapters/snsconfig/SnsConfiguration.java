@@ -27,7 +27,7 @@ class SnsConfiguration {
 
     private ObjectMapper messagingObjectMapper() {
         PolymorphicTypeValidator ptv = BasicPolymorphicTypeValidator.builder()
-            .allowIfSubType("com.buildcomplete.examples.modularcqrsddd")
+            .allowIfSubType("com.spyrosoft.springmodulithdemo")
             .build();
         ObjectMapper mapper = new ObjectMapper();
         mapper.activateDefaultTyping(ptv, ObjectMapper.DefaultTyping.EVERYTHING);
